@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giải Pháp Điện Yếu Mùa Tưới Tiêu - Viettel Networks</title>
+    
+    <!-- Google Fonts: Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        viettel: {
+                            red: '#E30613',
+                            black: '#0A0A0A',
+                            gray: '#F2F2F2',
+                            lightRed: '#FDE6E7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #0A0A0A;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delay utilities for grid items */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Button Glow Effect */
+        .btn-glow {
+            box-shadow: 0 4px 15px rgba(227, 6, 19, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 6px 20px rgba(227, 6, 19, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(90deg, #E30613, #FF4B4B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Timeline Mobile */
+        @media (max-width: 768px) {
+            .timeline-container {
+                border-left: 2px solid #E30613;
+                padding-left: 1.5rem;
+                margin-left: 1rem;
+            }
+            .timeline-item::before {
+                content: '';
+                position: absolute;
+                left: -1.85rem;
+                top: 0.25rem;
+                width: 1rem;
+                height: 1rem;
+                background-color: #E30613;
+                border-radius: 50%;
+            }
+            .timeline-item {
+                position: relative;
+                padding-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white antialiased">
+
+    <!-- ================= NAV BAR ================= -->
+    <nav id="navbar" class="fixed w-full bg-white/95 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <!-- Placeholder Logo, replacing with pure CSS/SVG representation -->
+                    <div class="w-10 h-10 bg-viettel-red rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                        V
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-viettel-black">Viettel <span class="font-light">Networks</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#thuc-trang" class="text-gray-600 hover:text-viettel-red font-medium transition">Thực trạng</a>
+                    <a href="#nguyen-nhan" class="text-gray-600 hover:text-viettel-red font-medium transition">Nguyên nhân</a>
+                    <a href="#giai-phap" class="text-gray-600 hover:text-viettel-red font-medium transition">Giải pháp</a>
+                    <a href="#ke-hoach" class="text-gray-600 hover:text-viettel-red font-medium transition">Kế hoạch</a>
+                    <a href="#cta-section" class="bg-viettel-red text-white px-6 py-2.5 rounded-md font-bold hover:bg-red-700 transition btn-glow">
+                        Nhận tư vấn giải pháp
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-viettel-black focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#thuc-trang" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-viettel-red hover:bg-gray-50 rounded-md mobile-link">Thực trạng</a>
+                <a href="#nguyen-nhan" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-viettel-red hover:bg-gray-50 rounded-md mobile-link">Nguyên nhân</a>
+                <a href="#giai-phap" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-viettel-red hover:bg-gray-50 rounded-md mobile-link">Giải pháp</a>
+                <a href="#ke-hoach" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-viettel-red hover:bg-gray-50 rounded-md mobile-link">Kế hoạch</a>
+                <a href="#cta-section" class="block w-full text-center mt-4 bg-viettel-red text-white px-6 py-3 rounded-md font-bold hover:bg-red-700 transition mobile-link">
+                    Nhận tư vấn
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-viettel-gray overflow-hidden">
+        <!-- Abstract background shapes -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-red-100 opacity-50 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-gray-200 opacity-50 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-viettel-lightRed text-viettel-red font-bold text-sm mb-6 uppercase tracking-wide">
+                        <i data-lucide="zap" class="w-4 h-4 fill-current"></i>
+                        Tham luận Vấn đề và Giải pháp
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-viettel-black leading-tight mb-6">
+                        Chấm Dứt Tình Trạng Trạm BTS <span class="text-viettel-red">"Nháy"</span> Và Gián Đoạn Tín Hiệu
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl leading-relaxed">
+                        Khắc phục triệt để sự cố điện AC yếu mùa tưới tiêu, bảo vệ thiết bị nguồn (Rectifier) và duy trì kết nối thông suốt cho người dùng vùng nông nghiệp, Tây Nguyên.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#giai-phap" class="inline-flex justify-center items-center gap-2 bg-viettel-red text-white px-8 py-4 rounded-md font-bold text-lg hover:bg-red-700 transition btn-glow">
+                            Xem giải pháp xử lý
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image / SVG Illustration -->
+                <div class="relative reveal delay-200 w-full h-[400px] lg:h-[500px] flex items-center justify-center">
+                    <div class="absolute inset-0 bg-white rounded-2xl shadow-2xl p-6 border border-gray-100 flex flex-col justify-between overflow-hidden">
+                        <!-- Abstract BTS Illustration -->
+                        <div class="flex-1 w-full bg-gray-50 rounded-xl relative overflow-hidden flex items-end justify-center pb-8 border border-gray-100">
+                            <!-- Background Grid -->
+                            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#0A0A0A 1px, transparent 1px); background-size: 20px 20px;"></div>
+                            
+                            <!-- Tower -->
+                            <svg class="w-48 h-64 text-gray-300 z-10" viewBox="0 0 100 200" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M50 10 L40 200 M50 10 L60 200 M35 150 L65 150 M40 100 L60 100 M45 50 L55 50" />
+                                <path d="M40 100 L65 150 M60 100 L35 150 M45 50 L60 100 M55 50 L40 100" stroke-width="1"/>
+                                <circle cx="50" cy="10" r="4" fill="#E30613" stroke="none" class="animate-pulse" />
+                            </svg>
+
+                            <!-- Signal Waves -->
+                            <svg class="absolute top-10 left-1/2 -translate-x-1/2 w-64 h-32 text-viettel-red opacity-20" viewBox="0 0 200 100" fill="none" stroke="currentColor">
+                                <path d="M80 50 A20 20 0 0 1 120 50" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M60 50 A40 40 0 0 1 140 50" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M40 50 A60 60 0 0 1 160 50" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        
+                        <!-- Mini Stats Bar -->
+                        <div class="mt-4 flex justify-between items-center bg-gray-50 p-4 rounded-lg border border-red-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-viettel-red">
+                                    <i data-lucide="zap-off" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-gray-500 font-bold uppercase">Cảnh báo</div>
+                                    <div class="text-sm font-bold text-viettel-black">Sụt áp < 160V</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-gray-500 font-bold uppercase">Trạng thái Rectifier</div>
+                                <div class="text-sm font-bold text-viettel-red animate-pulse">Chạy Ắc Quy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PAIN POINTS ================= -->
+    <section id="thuc-trang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-viettel-black mb-4">Hệ lụy nghiêm trọng từ nguồn điện AC không ổn định</h2>
+                <div class="w-20 h-1 bg-viettel-red mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 text-lg">Hiện tượng "nháy trạm" lặp đi lặp lại không chỉ gây gián đoạn dịch vụ mà còn bào mòn vật lý hệ thống hạ tầng tại trạm.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Point 1 -->
+                <div class="bg-viettel-gray p-8 rounded-2xl border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition duration-300 reveal delay-100">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-viettel-red mb-6">
+                        <i data-lucide="wifi-off" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-viettel-black mb-3">Mất sóng di động</h3>
+                    <p class="text-gray-600">Người dùng khu vực nông nghiệp, Tây Nguyên trải nghiệm sóng chập chờn, rớt mạng, mất liên lạc hoàn toàn.</p>
+                </div>
+
+                <!-- Point 2 -->
+                <div class="bg-viettel-gray p-8 rounded-2xl border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition duration-300 reveal delay-200">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-viettel-red mb-6">
+                        <i data-lucide="server-crash" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-viettel-black mb-3">Hỏng Rectifier</h3>
+                    <p class="text-gray-600">Thiết bị nguồn (Rectifier) bị sốc điện liên tục do đóng/ngắt, dẫn đến chập cháy và suy giảm tuổi thọ vi mạch.</p>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="bg-viettel-gray p-8 rounded-2xl border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition duration-300 reveal delay-300">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-viettel-red mb-6">
+                        <i data-lucide="battery-warning" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-viettel-black mb-3">Chai Ắc quy</h3>
+                    <p class="text-gray-600">Chu kỳ xả sâu và nạp không đủ thời gian khiến ắc quy nhanh cạn kiệt, phù bình và hỏng vĩnh viễn.</p>
+                </div>
+
+                <!-- Point 4 -->
+                <div class="bg-viettel-gray p-8 rounded-2xl border border-gray-100 hover:-translate-y-2 hover:shadow-xl transition duration-300 reveal delay-400">
+                    <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-viettel-red mb-6">
+                        <i data-lucide="trending-up" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-viettel-black mb-3">Tăng chi phí OPEX</h3>
+                    <p class="text-gray-600">Đội ngũ kỹ thuật phải xuất đội ứng cứu, chạy máy phát điện liên tục, kéo theo chi phí nhiên liệu và nhân công.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CAUSES (INSIGHTS) ================= -->
+    <section id="nguyen-nhan" class="py-20 bg-viettel-black text-white relative overflow-hidden">
+        <!-- Abstract dark background elements -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10" style="background-image: linear-gradient(45deg, #E30613 25%, transparent 25%, transparent 75%, #E30613 75%, #E30613), linear-gradient(45deg, #E30613 25%, transparent 25%, transparent 75%, #E30613 75%, #E30613); background-size: 20px 20px; background-position: 0 0, 10px 10px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div class="reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Tại sao trạm BTS bị gián đoạn tín hiệu?</h2>
+                    <p class="text-gray-400 text-lg mb-8">Hiểu rõ bản chất vấn đề là chìa khóa để áp dụng giải pháp chính xác. Dưới đây là 3 nguyên nhân cốt lõi xảy ra tại hiện trường.</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Cause 1 -->
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 rounded-full bg-viettel-red/20 text-viettel-red flex items-center justify-center border border-viettel-red/30">
+                                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2">Sụt áp tức thời (Giờ cao điểm)</h4>
+                                <p class="text-gray-400">Nông dân đồng loạt bật máy bơm công suất lớn vào sáng sớm hoặc chiều tối. Dòng khởi động khổng lồ kéo điện áp đường dây rơi xuống < 160V-170V, dưới ngưỡng hoạt động của Rectifier.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Cause 2 -->
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 rounded-full bg-viettel-red/20 text-viettel-red flex items-center justify-center border border-viettel-red/30">
+                                    <i data-lucide="git-branch" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2">Lệch pha nghiêm trọng</h4>
+                                <p class="text-gray-400">Việc phân bổ sử dụng điện 1 pha trong dân sinh không đồng đều. Một pha chịu tải quá nặng khiến điện áp pha đó tụt sâu, gây mất cân bằng hệ thống đầu vào trạm.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cause 3 -->
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 rounded-full bg-viettel-red/20 text-viettel-red flex items-center justify-center border border-viettel-red/30">
+                                    <i data-lucide="activity" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2">Nhiễu sóng hài động cơ</h4>
+                                <p class="text-gray-400">Các động cơ máy bơm công nghiệp tạo ra các xung nhiễu điện từ (sóng hài). Xung này truyền ngược lên lưới khiến Aptomat bảo vệ của trạm hiểu nhầm là sự cố chập cháy và tự động nhảy (Trip).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Chart SVG -->
+                <div class="reveal delay-200 bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-2xl relative">
+                    <h4 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6">Biểu đồ giả lập điện áp lưới (24H)</h4>
+                    
+                    <!-- SVG Graph -->
+                    <div class="relative w-full h-64">
+                        <!-- Y-Axis Labels -->
+                        <div class="absolute left-0 top-0 bottom-8 w-10 flex flex-col justify-between text-xs text-gray-500 font-mono">
+                            <span>220V</span>
+                            <span>180V</span>
+                            <span class="text-viettel-red font-bold">150V</span>
+                            <span>100V</span>
+                        </div>
+                        
+                        <!-- Grid Lines -->
+                        <div class="absolute left-10 right-0 top-2 border-b border-gray-800 border-dashed"></div>
+                        <div class="absolute left-10 right-0 top-1/3 border-b border-gray-800 border-dashed"></div>
+                        <div class="absolute left-10 right-0 top-2/3 border-b border-viettel-red/50 border-dashed z-0"></div> <!-- Danger Line -->
+                        <div class="absolute left-10 right-0 bottom-8 border-b border-gray-800 border-dashed"></div>
+                        
+                        <!-- Danger Area Highlight -->
+                        <div class="absolute left-10 right-0 top-2/3 bottom-8 bg-viettel-red/10 z-0"></div>
+
+                        <!-- Graph Line -->
+                        <svg class="absolute left-10 right-0 top-0 bottom-8 w-[calc(100%-2.5rem)] h-full z-10" preserveAspectRatio="none" viewBox="0 0 100 100">
+                            <!-- Normal -->
+                            <path d="M 0,20 Q 10,25 20,20 T 30,30" fill="none" stroke="#4ade80" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                            <!-- Drop (Morning) -->
+                            <path d="M 30,30 L 35,80 L 40,75 L 45,85 L 50,40" fill="none" stroke="#E30613" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                            <!-- Normal (Noon) -->
+                            <path d="M 50,40 Q 60,30 65,35" fill="none" stroke="#4ade80" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                            <!-- Drop (Evening) -->
+                            <path d="M 65,35 L 70,75 L 75,90 L 80,80 L 85,30" fill="none" stroke="#E30613" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                            <!-- Normal (Night) -->
+                            <path d="M 85,30 Q 95,20 100,20" fill="none" stroke="#4ade80" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+
+                        <!-- X-Axis Labels -->
+                        <div class="absolute left-10 right-0 bottom-0 flex justify-between text-xs text-gray-500 font-mono">
+                            <span>00:00</span>
+                            <span>06:00 (Bơm)</span>
+                            <span>12:00</span>
+                            <span>17:00 (Bơm)</span>
+                            <span>24:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="mt-6 flex gap-4 text-xs">
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-400"></span> Ổn định</div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-viettel-red"></span> Sụt áp < ngưỡng Rectifier</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SOLUTIONS ================= -->
+    <section id="giai-phap" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-viettel-black mb-4">Bộ 3 Nhóm Giải Pháp Xử Lý Triệt Để</h2>
+                <div class="w-20 h-1 bg-viettel-red mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 text-lg">Đồng bộ từ phần cứng tại trạm đến hạ tầng điện lực địa phương, đảm bảo trạm hoạt động bền bỉ bất chấp chất lượng nguồn AC.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Solution 1 -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 relative overflow-hidden group hover:shadow-2xl hover:border-viettel-red/30 transition-all duration-300 reveal delay-100">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gray-50 rounded-bl-full -z-10 group-hover:bg-red-50 transition-colors"></div>
+                    
+                    <div class="w-14 h-14 bg-viettel-red text-white font-black text-2xl flex items-center justify-center rounded-xl mb-6 shadow-md shadow-red-200">
+                        01
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-viettel-black mb-4 group-hover:text-viettel-red transition-colors">Kỹ Thuật Tại Trạm</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-viettel-red flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Lắp ổn áp (AVR) dải rộng:</strong> Hỗ trợ dải điện áp cực rộng từ 90V – 250V, kéo điện áp về mức an toàn cho Rectifier.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-viettel-red flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Hạ ngưỡng bảo vệ Rectifier:</strong> Chỉnh thông số xuống mức tối thiểu (ví dụ: 150V) để tận dụng dòng điện yếu trước khi cắt sang ắc quy.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-viettel-red flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Nâng cấp Pin Lithium:</strong> Thay thế ắc quy chì. Pin Lithium cho phép nạp xả cực nhanh, chịu được chu kỳ nháy liên tục mà không chai hỏng.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution 2 -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 relative overflow-hidden group hover:shadow-2xl hover:border-viettel-red/30 transition-all duration-300 reveal delay-200">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gray-50 rounded-bl-full -z-10 group-hover:bg-red-50 transition-colors"></div>
+                    
+                    <div class="w-14 h-14 bg-viettel-black text-white font-black text-2xl flex items-center justify-center rounded-xl mb-6 shadow-md shadow-gray-200">
+                        02
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-viettel-black mb-4 group-hover:text-viettel-red transition-colors">Hạ Tầng Điện Lực</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-viettel-black flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Tách nguồn / Kéo lộ riêng:</strong> Đề nghị phía Điện lực địa phương cấp riêng một lộ không chung với phụ tải tưới tiêu nông nghiệp.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-viettel-black flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Nâng cấp tiết diện cáp:</strong> Thay thế dây dẫn từ trạm biến áp vào BTS bằng cáp tiết diện lớn hơn để giảm tối đa hao phí và độ sụt áp trên đường dây.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution 3 -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-8 relative overflow-hidden group hover:shadow-2xl hover:border-viettel-red/30 transition-all duration-300 reveal delay-300">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gray-50 rounded-bl-full -z-10 group-hover:bg-red-50 transition-colors"></div>
+                    
+                    <div class="w-14 h-14 bg-gray-200 text-viettel-black font-black text-2xl flex items-center justify-center rounded-xl mb-6 shadow-sm">
+                        03
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-viettel-black mb-4 group-hover:text-viettel-red transition-colors">Vận Hành Thông Minh</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-gray-400 flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Smart Monitoring:</strong> Triển khai hệ thống giám sát từ xa. Cảnh báo sớm ngay khi điện áp có dấu hiệu tụt để NOC điều phối kỹ thuật ứng cứu trước khi trạm sập hoàn toàn.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-gray-400 flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Phối hợp địa phương:</strong> Đàm phán, thỏa thuận lệch giờ chạy máy bơm tưới tiêu với các hộ dân xung quanh hoặc phối hợp Điện lực cân lại pha khu vực.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section id="ke-hoach" class="py-20 bg-viettel-gray border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-viettel-black mb-4">Lộ trình triển khai thực tế</h2>
+                <div class="w-20 h-1 bg-viettel-red mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative max-w-5xl mx-auto reveal delay-200">
+                <!-- Desktop Horizontal Line -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-300 -translate-y-1/2"></div>
+                
+                <div class="grid md:grid-cols-4 gap-8 timeline-container md:border-none md:p-0 md:m-0">
+                    
+                    <!-- Step 1 -->
+                    <div class="timeline-item md:text-center relative z-10">
+                        <div class="hidden md:flex w-16 h-16 mx-auto bg-white border-4 border-viettel-red rounded-full items-center justify-center text-viettel-red mb-4 shadow-lg">
+                            <i data-lucide="search" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-viettel-black mb-2">1. Khảo sát</h4>
+                        <p class="text-sm text-gray-600">Đo biểu đồ điện áp liên tục 24h tại các trạm hay bị nháy để xác định dải sụt áp thực tế.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="timeline-item md:text-center relative z-10">
+                        <div class="hidden md:flex w-16 h-16 mx-auto bg-white border-4 border-viettel-black rounded-full items-center justify-center text-viettel-black mb-4 shadow-lg">
+                            <i data-lucide="settings" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-viettel-black mb-2">2. Triển khai</h4>
+                        <p class="text-sm text-gray-600">Ưu tiên lắp đặt khẩn cấp Ổn áp (AVR) dải rộng cho các trạm trọng yếu (Hub truyền dẫn).</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="timeline-item md:text-center relative z-10">
+                        <div class="hidden md:flex w-16 h-16 mx-auto bg-white border-4 border-gray-400 rounded-full items-center justify-center text-gray-600 mb-4 shadow-lg">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-viettel-black mb-2">3. Dự phòng</h4>
+                        <p class="text-sm text-gray-600">Bố trí sẵn sàng máy phát điện lưu động tại các "điểm nóng" có mật độ tưới tiêu dày đặc.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="timeline-item md:text-center relative z-10">
+                        <div class="hidden md:flex w-16 h-16 mx-auto bg-white border-4 border-green-500 rounded-full items-center justify-center text-green-500 mb-4 shadow-lg">
+                            <i data-lucide="check-square" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-viettel-black mb-2">4. Nghiệm thu</h4>
+                        <p class="text-sm text-gray-600">Giám sát chỉ số Uptime mạng lưới và tần suất chuyển nguồn để đánh giá tính hiệu quả.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA SECTION ================= -->
+    <section id="cta-section" class="py-24 bg-viettel-black relative overflow-hidden">
+        <!-- Abstract Shapes -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-4xl bg-viettel-red opacity-20 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
+                Đảm bảo Uptime 100% cho trạm BTS <br class="hidden md:block"> ngay trong mùa cao điểm
+            </h2>
+            <p class="text-xl text-gray-300 mb-10">
+                Đừng để thiết bị phần cứng hư hỏng và khách hàng rời bỏ mạng lưới chỉ vì sự cố nguồn điện địa phương.
+            </p>
+            
+            <a href="#" class="inline-flex justify-center items-center gap-2 bg-viettel-red text-white px-10 py-5 rounded-lg font-bold text-xl hover:bg-red-700 hover:scale-105 transition-all duration-300 btn-glow shadow-[0_0_40px_rgba(227,6,19,0.5)]">
+                Nhận tài liệu giải pháp chi tiết
+                <i data-lucide="download" class="w-6 h-6"></i>
+            </a>
+            
+            <p class="mt-6 text-sm text-gray-400">
+                Tài liệu dành riêng cho kỹ sư hạ tầng và quản lý kỹ thuật khu vực.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-[#050505] text-gray-400 py-12 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <!-- Brand / Info -->
+                <div>
+                    <!-- Logo Placeholder -->
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-viettel-red rounded flex items-center justify-center text-white font-bold">V</div>
+                        <span class="font-bold text-lg text-white">Viettel <span class="font-light">Networks</span></span>
+                    </div>
+                    <p class="text-sm max-w-sm mb-2">
+                        Tổng Công ty Mạng lưới Viettel (VTNet)<br>
+                        Khối Kỹ thuật & Hạ tầng Cơ điện.
+                    </p>
+                    <p class="text-sm">
+                        <i data-lucide="mail" class="w-4 h-4 inline mr-1"></i> [CẦN BỔ SUNG EMAIL LIÊN HỆ]<br>
+                        <i data-lucide="phone" class="w-4 h-4 inline mr-1"></i> [CẦN BỔ SUNG SĐT LIÊN HỆ]
+                    </p>
+                </div>
+                
+                <!-- Copyright -->
+                <div class="md:text-right">
+                    <p class="text-sm mb-4">
+                        Tài liệu tham luận chuyên đề:<br>
+                        <strong class="text-white">Giải pháp điện AC yếu mùa tưới tiêu</strong>
+                    </p>
+                    <p class="text-xs text-gray-600">
+                        &copy; 2026 Bản quyền thuộc về Viettel Networks.<br>
+                        Lưu hành nội bộ dành cho đội ngũ Vận hành Khai thác.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // 2. Sticky Navbar Blur Effect on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-white/95', 'bg-white/90');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-white/90', 'bg-white/95');
+            }
+        });
+
+        // 3. Scroll Reveal Animation using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Trigger only once
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
